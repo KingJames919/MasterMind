@@ -190,10 +190,6 @@
       button.setAttribute('aria-label', 'Choose ' + color.label + ' (' + (index + 1) + ')');
       button.appendChild(createPeg(color.id));
 
-      var number = document.createElement('span');
-      number.textContent = String(index + 1);
-      button.appendChild(number);
-
       button.addEventListener('click', function () {
         state.selectedColor = color.id;
         placeSelectedColor();
@@ -218,7 +214,7 @@
           (state.draft[i] ? ', ' + colorLabel(state.draft[i]) : ', empty')
       );
 
-      slot.appendChild(createPeg(state.draft[i]));
+      slot.appendChild(createPeg(state.draft[i], state.draft[i] ? 'peg--placed' : ''));
 
       var label = document.createElement('span');
       label.textContent = String(i + 1);
@@ -606,3 +602,9 @@
   renderLeaderboard();
   newGame();
 })();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/service-worker.js');
+  });
+}
